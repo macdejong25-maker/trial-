@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>RepReady | Gym Planner</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="hero">
+        <nav class="topbar" aria-label="Primary navigation">
+          <a class="brand" href="#top" aria-label="RepReady home">
+            <span class="brand-mark">R</span>
+            <span>RepReady</span>
+          </a>
+          <div class="nav-links">
+            <a href="#planner">Planner</a>
+            <a href="#library">Exercises</a>
+            <a href="#progress">Progress</a>
+          </div>
+        </nav>
+
+        <section class="hero-grid" id="top">
+          <div class="hero-copy">
+            <p class="eyebrow">Built for people who train</p>
+            <h1>Plan smarter workouts, track today, and stay ready for the next set.</h1>
+            <p class="hero-text">
+              RepReady turns your goal, schedule, and training style into a practical weekly plan
+              with a focused checklist for every gym day.
+            </p>
+            <div class="hero-actions">
+              <a class="button primary" href="#planner">Build my plan</a>
+              <a class="button secondary" href="#library">Browse exercises</a>
+            </div>
+          </div>
+
+          <aside class="hero-card" aria-label="Today's workout preview">
+            <div class="hero-card-header">
+              <span class="status-dot"></span>
+              <span>Today&apos;s focus</span>
+            </div>
+            <h2 id="todayFocus">Upper Strength</h2>
+            <div class="metric-row">
+              <div>
+                <strong id="todayDuration">55</strong>
+                <span>minutes</span>
+              </div>
+              <div>
+                <strong id="todayExercises">6</strong>
+                <span>moves</span>
+              </div>
+              <div>
+                <strong id="todayEffort">8</strong>
+                <span>RPE</span>
+              </div>
+            </div>
+            <div class="mini-bars" aria-hidden="true">
+              <span style="height: 45%"></span>
+              <span style="height: 70%"></span>
+              <span style="height: 58%"></span>
+              <span style="height: 86%"></span>
+              <span style="height: 62%"></span>
+            </div>
+          </aside>
+        </section>
+      </header>
+
+      <main>
+        <section class="section planner-section" id="planner">
+          <div class="section-heading">
+            <p class="eyebrow">Workout planner</p>
+            <h2>Choose your goal and training week.</h2>
+            <p>
+              Pick a goal and the number of gym days you can consistently hit. Your plan updates
+              instantly and saves on this device.
+            </p>
+          </div>
+
+          <div class="planner-layout">
+            <form class="control-panel" id="plannerForm">
+              <fieldset>
+                <legend>Training goal</legend>
+                <div class="goal-options" id="goalOptions"></div>
+              </fieldset>
+
+              <label class="range-label" for="daysRange">
+                <span>Gym days per week</span>
+                <strong><span id="daysValue">4</span> days</strong>
+              </label>
+              <input id="daysRange" name="days" type="range" min="2" max="6" value="4" />
+
+              <label class="select-label" for="levelSelect">
+                <span>Experience level</span>
+                <select id="levelSelect" name="level">
+                  <option value="beginner">Beginner</option>
+                  <option value="intermediate" selected>Intermediate</option>
+                  <option value="advanced">Advanced</option>
+                </select>
+              </label>
+            </form>
+
+            <div class="plan-card">
+              <div class="plan-card-header">
+                <div>
+                  <p class="eyebrow">Weekly split</p>
+                  <h3 id="planTitle">Muscle gain plan</h3>
+                </div>
+                <span class="pill" id="planPill">4 days</span>
+              </div>
+              <div class="week-plan" id="weekPlan"></div>
+            </div>
+          </div>
+        </section>
+
+        <section class="section today-section">
+          <div class="section-heading compact">
+            <p class="eyebrow">Today&apos;s session</p>
+            <h2>Check off the work.</h2>
+          </div>
+          <div class="today-grid">
+            <div class="checklist-card">
+              <div class="checklist-header">
+                <h3 id="sessionName">Push Day</h3>
+                <button class="text-button" id="resetChecklist" type="button">Reset</button>
+              </div>
+              <div class="progress-track" aria-label="Workout completion">
+                <span id="completionBar"></span>
+              </div>
+              <p id="completionText">0 of 6 complete</p>
+              <ul class="exercise-checklist" id="exerciseChecklist"></ul>
+            </div>
+
+            <div class="habit-card" id="progress">
+              <p class="eyebrow">Gym habits</p>
+              <h3>Recovery matters too.</h3>
+              <div class="habit-list">
+                <label>
+                  <input type="checkbox" data-habit="water" />
+                  <span>Hit water target</span>
+                </label>
+                <label>
+                  <input type="checkbox" data-habit="protein" />
+                  <span>Protein with each meal</span>
+                </label>
+                <label>
+                  <input type="checkbox" data-habit="sleep" />
+                  <span>Sleep 7+ hours</span>
+                </label>
+              </div>
+              <div class="streak-box">
+                <span>Readiness score</span>
+                <strong id="readinessScore">65%</strong>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="section" id="library">
+          <div class="section-heading">
+            <p class="eyebrow">Exercise library</p>
+            <h2>Find the right movement fast.</h2>
+            <p>Filter by muscle group or search by name, equipment, or training cue.</p>
+          </div>
+
+          <div class="library-controls">
+            <label class="search-box" for="exerciseSearch">
+              <span>Search exercises</span>
+              <input id="exerciseSearch" type="search" placeholder="Try squat, dumbbell, core..." />
+            </label>
+            <div class="filter-tabs" id="muscleFilters" aria-label="Filter by muscle group"></div>
+          </div>
+
+          <div class="exercise-grid" id="exerciseGrid"></div>
+        </section>
+      </main>
+    </div>
+
+    <script src="app.js"></script>
+  </body>
+</html>
